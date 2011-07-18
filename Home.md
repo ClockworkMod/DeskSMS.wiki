@@ -1,1 +1,1 @@
-Welcome to the DesktopSMSResources wiki!
+# Contents
