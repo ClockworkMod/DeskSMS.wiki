@@ -6,7 +6,7 @@
 
 
 
-## **Then, filter all messages from DeskSMS:**
+## **Then, filter all messages from DeskSMS and do a test search to make sure it works:**
 
 ![](http://www.clockworkmod.com/desksms/images/filter_settings_1.jpg)
 
