@@ -8,3 +8,6 @@ If you are using a 3rd party Messaging application, such as GoSMS or Handcent, v
 ## GoSMS
 ![](http://www.clockworkmod.com/desksms/images/go_sms.jpg)
 
+You may also need to disable notifications under Receive Settings to get mail alerts to work: 
+
+![GoSMS Notification Settings](http://dl.dropbox.com/u/11384608/gosms-small.jpg)
