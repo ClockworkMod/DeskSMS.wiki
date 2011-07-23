@@ -6,3 +6,5 @@
 ##Tips
 [[Email Filters]] to prevent notification spam
 
+##DeskSMS API (for Developers)
+[[DeskSMS API]]
