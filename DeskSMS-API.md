@@ -6,7 +6,8 @@ There are two ways you can authorize: **ClientLogin/Cookies** or **OAuth**.
 
 
 #OAuth
-Here is a [[https://github.com/ClockworkMod/desksms/blob/gh-pages/oauth/example.py]] that will retrieve the user's inbox using OAuth as an authorization mechanism. Note that the [[http://oauth.net/core/1.0/#auth_header]] must be used. OAuth in the query string or post parameters is not supported.
+Here is a [[https://github.com/ClockworkMod/desksms/blob/gh-pages/oauth/example.py]] that will retrieve the user's inbox using OAuth as an authorization mechanism.  
+Note that the [[http://oauth.net/core/1.0/#auth_header]] must be used. OAuth in the query string or post parameters is not supported.
 
 
 #ClientLogin/Cookies
