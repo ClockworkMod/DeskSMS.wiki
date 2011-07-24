@@ -81,6 +81,8 @@ https://desksms.appspot.com/api/v1/your_email@gmail.com/<bucket>
 The two primary buckets are /sms and /outbox. Generally, you read from the SMS folder to view your SMS history, and you write to the outbox to send a text message to a contact from your phone number.
 
 ##Reading Text Messages (Reading Data)
+All of the URLs detailed in the following section can be quite easily tested in a browser. First, go to the (DeskSMS Website)[https://desksms.appspot.com] and log in. Then, just paste the URLs into your browser, replacing the sample email with your login email. This is actually how I debug DeskSMS myself.
+
 ###SMS Bucket (messages you have sent and received):
 ```
 https://desksms.appspot.com/api/v1/your_email@gmail.com/sms
