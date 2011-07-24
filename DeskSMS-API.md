@@ -6,8 +6,8 @@ There are two ways you can authorize: **[ClientLogin](http://code.google.com/api
 
 
 ##OAuth
-Here is a [[https://github.com/ClockworkMod/desksms/blob/gh-pages/oauth/example.py]] that will retrieve the user's inbox using OAuth as an authorization mechanism.  
-Note that the [[http://oauth.net/core/1.0/#auth_header]] must be used. OAuth in the query string or post parameters is not supported.
+Here is a [Python script](https://github.com/ClockworkMod/desksms/blob/gh-pages/oauth/example.py) that will retrieve the user's inbox using OAuth as an authorization mechanism.  
+Note that the [OAuth Authorization Header](http://oauth.net/core/1.0/#auth_header) must be used. OAuth in the query string or post parameters is not supported.
 
 
 ##ClientLogin/Cookies
@@ -70,13 +70,39 @@ All requests come with the following prefix/format:
 https://desksms.appspot.com/api/v1/your_email@gmail.com/<bucket>
 ```
 
-##SMS Bucket (messages you have sent and received):
+###SMS Bucket (messages you have sent and received):
 ```
 https://desksms.appspot.com/api/v1/your_email@gmail.com/sms
 ```
 
+Results in:
+```javascript
+{
+    "data": [{
+        "name": "Koushik Dutta",
+        "read": false,
+        "number": "+15555555555",
+        "thread_id": 5,
+        "date": 1311458362799,
+        "message": "Hello World!",
+        "type": "incoming",
+        "id": 217
+    },
+    {
+        "name": "Koushik Dutta",
+        "read": false,
+        "number": "+15555555555",
+        "thread_id": 5,
+        "date": 1311458362798,
+        "message": "First post!",
+        "type": "outgoing",
+        "id": 216
+    }]
+}
+```
 
-##Outbox Bucket (messages that are pending to be proxied by the phone):
+
+###Outbox Bucket (messages that are pending to be proxied and sent by the phone):
 ```
 https://desksms.appspot.com/api/v1/your_email@gmail.com/sms
 ```
