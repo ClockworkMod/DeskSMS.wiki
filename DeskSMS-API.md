@@ -2,7 +2,7 @@
 To use the API, all your requests must be come with a form of authorization for your Google Account.  
 There are two ways you can authorize: **[ClientLogin](http://code.google.com/apis/accounts/docs/AuthForInstalledApps.html)/Cookies** or **[OAuth](http://oauth.net/)**.
 
-**OAuth** is the preferred method of authorization, as it does not require that the user enter their username and password in your application of website.
+**OAuth** is the preferred method of authorization, as it does not require that the user enter their username and password in your application of website. It's a bit of a pain to get going though (ugh).
 
 
 ##OAuth
