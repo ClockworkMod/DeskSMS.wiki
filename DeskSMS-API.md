@@ -70,6 +70,7 @@ All requests come with the following prefix/format:
 https://desksms.appspot.com/api/v1/your_email@gmail.com/<bucket>
 ```
 
+##Reading Data
 ###SMS Bucket (messages you have sent and received):
 ```
 https://desksms.appspot.com/api/v1/your_email@gmail.com/sms
@@ -103,13 +104,18 @@ Results in:
 
 The /sms bucket also supports the following combinations of self explanatory query string parameters:
 
-
 * max_date - List messages before the provided date. Milliseconds since epoch.
-* min_date - List messages after provided date. Milliseconds since epoch.
-* ok
+* min_date - List messages after the provided date. Milliseconds since epoch.
+* number - List messages only from a specific number. The number must be an exact match.
+
 
 ###Outbox Bucket (messages that are pending to be proxied and sent by the phone):
 ```
 https://desksms.appspot.com/api/v1/your_email@gmail.com/sms
 ```
 
+The /outbox bucket also supports the following combinations of self explanatory query string parameters:
+
+* max_date - List messages before the provided date. Milliseconds since epoch.
+* min_date - List messages after the provided date. Milliseconds since epoch.
+* number - List messages only from a specific number. The number must be an exact match.
