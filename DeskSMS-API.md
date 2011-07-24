@@ -1,16 +1,16 @@
-##Authorization
+#Authorization
 To use the API, all your requests must be come with a form of authorization for your Google Account.  
 There are two ways you can authorize: **[ClientLogin](http://code.google.com/apis/accounts/docs/AuthForInstalledApps.html)/Cookies** or **[OAuth](http://oauth.net/)**.
 
 **OAuth** is the preferred method of authorization, as it does not require that the user enter their username and password in your application of website.
 
 
-#OAuth
+##OAuth
 Here is a [[https://github.com/ClockworkMod/desksms/blob/gh-pages/oauth/example.py]] that will retrieve the user's inbox using OAuth as an authorization mechanism.  
 Note that the [[http://oauth.net/core/1.0/#auth_header]] must be used. OAuth in the query string or post parameters is not supported.
 
 
-#ClientLogin/Cookies
+##ClientLogin/Cookies
 ```bash
 USERNAME=your_email@gmail.com
 PASSWORD=swordfish
@@ -62,3 +62,22 @@ get.setHeader("Cookie", ascidCookie);
 get.setHeader("X-Same-Domain", "1"); // XSRF
 HttpResponse response = client.execute(get);
 ```
+#Web Service Endpoints
+Woot! You are successfully authorizing against the web service endpoints! Here's how you can get your data.  
+All requests come with the following prefix/format:
+
+```
+https://desksms.appspot.com/api/v1/your_email@gmail.com/<bucket>
+```
+
+##SMS Bucket (messages you have sent and received):
+```
+https://desksms.appspot.com/api/v1/your_email@gmail.com/sms
+```
+
+
+##Outbox Bucket (messages that are pending to be proxied by the phone):
+```
+https://desksms.appspot.com/api/v1/your_email@gmail.com/sms
+```
+
