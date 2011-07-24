@@ -1,6 +1,6 @@
 ##Authorization
 To use the API, all your requests must be come with a form of authorization for your Google Account.  
-There are two ways you can authorize: **[[http://code.google.com/apis/accounts/docs/AuthForInstalledApps.html]]/Cookies** or **[[http://oauth.net/]]**.
+There are two ways you can authorize: **[http://code.google.com/apis/accounts/docs/AuthForInstalledApps.html](ClientLogin)/Cookies** or **[http://oauth.net/](OAuth)**.
 
 **OAuth** is the preferred method of authorization, as it does not require that the user enter their username and password in your application of website.
 
@@ -37,10 +37,10 @@ curl -v "https://desksms.appspot.com/_ah/login?auth=$Auth" > /dev/null
 
 There should be a lot of spew due to the verbose curl output, but in there, you should see:
 ```bash
-< Set-Cookie: SACSID=AJKiYcEj.......................................................................................................................................; expires=Sun, 24-Jul-2011 23:57:
+< Set-Cookie: SACSID=AJKiYcEj................................................................; expires=Sun, 24-Jul-2011 23:57:
 ```
 
-The bit that you want to save for your application is simply everything before the ";":
+The bit that you want to save for your application is simply everything before the semicolon, ";":
 ```
 SACSID=AJKiYcEj................................................................
 ```
