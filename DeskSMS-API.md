@@ -70,6 +70,8 @@ All requests come with the following prefix/format:
 https://desksms.appspot.com/api/v1/your_email@gmail.com/<bucket>
 ```
 
+The two primary buckets are /sms and /outbox. Generally, you read from the SMS folder to view your SMS history, and you write to the outbox to send a text message to a contact from your phone number.
+
 ##Reading Data
 ###SMS Bucket (messages you have sent and received):
 ```
@@ -87,7 +89,8 @@ Results in:
         "date": 1311458362799,
         "message": "Hello World!",
         "type": "incoming",
-        "id": 217
+        "id": 217,
+        "key": "+15555555555\/1311458362799"
     },
     {
         "name": "Koushik Dutta",
@@ -97,10 +100,13 @@ Results in:
         "date": 1311458362798,
         "message": "First post!",
         "type": "outgoing",
-        "id": 216
+        "id": 216,
+        "key": "+15555555555\/1311458362798"
     }]
 }
 ```
+
+**Note: The key is a concatenation of the number and the date.**
 
 The /sms bucket also supports the following combinations of self explanatory query string parameters:
 
@@ -108,14 +114,73 @@ The /sms bucket also supports the following combinations of self explanatory que
 * min_date - List messages after the provided date. Milliseconds since epoch.
 * number - List messages only from a specific number. The number must be an exact match.
 
+You can also look up an item specifically by key:
+```
+https://desksms.appspot.com/api/v1/your_email@gmail.com/sms?key=2323232%2F343434343
+```
+
+Remember to URL encode the key, as it will contain a slash character.
 
 ###Outbox Bucket (messages that are pending to be proxied and sent by the phone):
 ```
 https://desksms.appspot.com/api/v1/your_email@gmail.com/sms
 ```
 
+Results in:
+```javascript
+{
+    "data": [{
+        "date": 1311475416797,
+        "message": "This will be sent from the phone!",
+        "number": "5551234567",
+        "key": "5551234567\/1311475416797"
+    },
+    {
+        "date": 1311475435854,
+        "message": "This will also be sent from the phone!",
+        "number": "5557654321",
+        "key": "5557654321\/1311475435854"
+    }]
+}
+```
+
+**Note: The key is a concatenation of the number and the date.**
+
+You don't really ever need to "read" the outbox. This API exists so that the phone can read it and and send queued text messages.
 The /outbox bucket also supports the following combinations of self explanatory query string parameters:
 
 * max_date - List messages before the provided date. Milliseconds since epoch.
 * min_date - List messages after the provided date. Milliseconds since epoch.
 * number - List messages only from a specific number. The number must be an exact match.
+
+You can also look up an item specifically by key:
+```
+https://desksms.appspot.com/api/v1/your_email@gmail.com/sms?key=2323232%2F343434343
+```
+
+Remember to URL encode the key, as it will contain a slash character.
+
+
+##Sending a Text Message (Writing Data)
+Sending a text message is easy! Just do a **POST** request to the /outbox URL with JSON data in the similar format as you would receive from a GET request:
+```javascript
+{
+    "data": [{
+        "message": "This will be sent from the phone!",
+        "number": "5551234567"
+    }]
+}
+```
+
+Note that the "date" is not necessary, as it will be populated by the server/phone.
+
+
+##Deleting Texts (Deleting Data)
+Deleting items is simply a **DELETE** request against any of the aforementioned GET URL queries.
+
+You can also delete an item specifically by key:
+```
+https://desksms.appspot.com/api/v1/your_email@gmail.com/sms?key=2323232%2F343434343
+```
+
+Remember to URL encode the key, as it will contain a slash character.
