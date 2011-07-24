@@ -12,7 +12,7 @@ Note that the [OAuth Authorization Header](http://oauth.net/core/1.0/#auth_heade
 
 ##ClientLogin/Cookies
 
-Google's ClientLogin is super easy to use, but is not preferable as it requires that you collect a username and password from the user. Here's how to initiate do ClientLogin and use the resultant Cookie to make a request against the API.
+Google's ClientLogin is super easy to use, but is not preferable as it requires that you collect a username and password from the user. Here's how to initiate do ClientLogin and use the resultant Cookie to make a request against the API. Note that this entire example is done with the Unix curl in a console shell session. Easy!
 
 
 ```bash
