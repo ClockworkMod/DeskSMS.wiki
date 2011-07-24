@@ -72,6 +72,8 @@ Woot! You are successfully authorizing against the web service endpoints! All yo
 * A POST request against your /outbox, for example, would make your phone send out a tex.t
 * A GET request against your /sms would retrieve your SMS history.
 
+The resultant data will then be returned as [JSON](http://www.json.org/) (or [JSONP](http://en.wikipedia.org/wiki/JSONP) if you are using ajax). Note JSONP and ClientLogin is not supported at the moment and currently only works when there is no HTTP referer. Ie, FireFox or Chrome Extensions will work, but a hosted website will not.
+
 All requests come with the following prefix/format:
 
 ```
