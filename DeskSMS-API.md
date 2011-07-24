@@ -72,7 +72,7 @@ https://desksms.appspot.com/api/v1/your_email@gmail.com/<bucket>
 
 The two primary buckets are /sms and /outbox. Generally, you read from the SMS folder to view your SMS history, and you write to the outbox to send a text message to a contact from your phone number.
 
-##Reading Data
+##Reading Text Messages (Reading Data)
 ###SMS Bucket (messages you have sent and received):
 ```
 https://desksms.appspot.com/api/v1/your_email@gmail.com/sms
