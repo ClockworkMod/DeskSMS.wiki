@@ -63,7 +63,11 @@ get.setHeader("X-Same-Domain", "1"); // XSRF
 HttpResponse response = client.execute(get);
 ```
 #Web Service Endpoints
-Woot! You are successfully authorizing against the web service endpoints! Here's how you can get your data.  
+Woot! You are successfully authorizing against the web service endpoints! All your SMS/call data can be retrieved, added, and deleted by GET, POST, and DELETE requests against their corresponding web service endpoints. Ie,
+
+* A POST request against your /outbox, for example, would make your phone send out a tex.t
+* A GET request against your /sms would retrieve your SMS history.
+
 All requests come with the following prefix/format:
 
 ```
