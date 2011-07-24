@@ -101,6 +101,12 @@ Results in:
 }
 ```
 
+The /sms bucket also supports the following combinations of self explanatory query string parameters:
+
+
+* max_date - List messages before the provided date. Milliseconds since epoch.
+* min_date - List messages after provided date. Milliseconds since epoch.
+* ok
 
 ###Outbox Bucket (messages that are pending to be proxied and sent by the phone):
 ```
