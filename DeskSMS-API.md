@@ -1,3 +1,6 @@
+#Getting Started
+The DeskSMS API is JSON REST API. The API can let you read and modify your SMS history. It also lets you send text messages from your phone. To use the API, you must first authorize/log into it with the usual array of Google Login options detailed in the next section. 
+
 #Authorization
 To use the API, all your requests must be come with a form of authorization for your Google Account.  
 There are two ways you can authorize: **[ClientLogin](http://code.google.com/apis/accounts/docs/AuthForInstalledApps.html)/Cookies** or **[OAuth](http://oauth.net/)**.
