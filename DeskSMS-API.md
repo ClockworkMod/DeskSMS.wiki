@@ -120,8 +120,8 @@ Results in:
     }]
 }
 ```
-
-**Note: The key is a concatenation of the number and the date.**
+**Note: The id is the event id local to the phone, may be non-unique per user (if the user resets their phone for example).**
+**Note: The key is a concatenation of the number and the date and is unique per user.**
 
 The /sms bucket also supports the following combinations of self explanatory query string parameters:
 
@@ -176,6 +176,34 @@ https://desksms.appspot.com/api/v1/your_email@gmail.com/sms?key=2323232%2F343434
 Remember to URL encode the key, as it will contain a slash character.
 
 
+### Call Bucket (Call History)
+```
+https://desksms.appspot.com/api/v1/your_email@gmail.com/call
+```
+
+Results in:
+```javascript
+{
+    "data": [{
+        "number": "12065551234",
+        "date": 1311565654204,
+        "key": "12065551234\/1311565654204",
+        "duration": 0,
+        "type": "missed",
+        "id": 554
+    },
+    {
+        "number": "16123305500",
+        "date": 1311364202998,
+        "key": "16123305500\/1311364202998",
+        "duration": 0,
+        "type": "missed",
+        "id": 546
+    }]
+}
+```
+
+
 ##Sending a Text Message (Writing Data)
 Sending a text message is easy! Just do a **POST** request to the /outbox URL with JSON data in the similar format as you would receive from a GET request:
 ```javascript
@@ -188,7 +216,6 @@ Sending a text message is easy! Just do a **POST** request to the /outbox URL wi
 ```
 
 Note that the "date" is not necessary, as it will be populated by the server/phone.
-
 
 ##Deleting Texts (Deleting Data)
 Deleting items is simply a **DELETE** request against any of the aforementioned GET URL queries.
