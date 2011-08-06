@@ -98,30 +98,20 @@ Results in:
 {
     "data": [{
         "name": "Koushik Dutta",
-        "read": false,
         "number": "+15555555555",
-        "thread_id": 5,
         "date": 1311458362799,
         "message": "Hello World!",
-        "type": "incoming",
-        "id": 217,
-        "key": "+15555555555\/1311458362799"
+        "type": "incoming"
     },
     {
         "name": "Koushik Dutta",
-        "read": false,
         "number": "+15555555555",
-        "thread_id": 5,
         "date": 1311458362798,
         "message": "First post!",
-        "type": "outgoing",
-        "id": 216,
-        "key": "+15555555555\/1311458362798"
+        "type": "outgoing"
     }]
 }
 ```
-**Note: The id is the event id local to the phone, may be non-unique per user (if the user resets their phone for example).**
-**Note: The key is a concatenation of the number and the date and is unique per user.**
 
 The /sms bucket also supports the following combinations of self explanatory query string parameters:
 
@@ -147,19 +137,15 @@ Results in:
     "data": [{
         "date": 1311475416797,
         "message": "This will be sent from the phone!",
-        "number": "5551234567",
-        "key": "5551234567\/1311475416797"
+        "number": "5551234567"
     },
     {
         "date": 1311475435854,
         "message": "This will also be sent from the phone!",
-        "number": "5557654321",
-        "key": "5557654321\/1311475435854"
+        "number": "5557654321"
     }]
 }
 ```
-
-**Note: The key is a concatenation of the number and the date.**
 
 You don't really ever need to "read" the outbox. This API exists so that the phone can read it and and send queued text messages.
 The /outbox bucket also supports the following combinations of self explanatory query string parameters:
@@ -167,11 +153,6 @@ The /outbox bucket also supports the following combinations of self explanatory 
 * max_date - List messages before the provided date. Milliseconds since epoch.
 * min_date - List messages after the provided date. Milliseconds since epoch.
 * number - List messages only from a specific number. The number must be an exact match.
-
-You can also look up an item specifically by key:
-```
-https://desksms.appspot.com/api/v1/your_email@gmail.com/sms?key=2323232%2F343434343
-```
 
 Remember to URL encode the key, as it will contain a slash character.
 
@@ -187,18 +168,14 @@ Results in:
     "data": [{
         "number": "12065551234",
         "date": 1311565654204,
-        "key": "12065551234\/1311565654204",
         "duration": 0,
-        "type": "missed",
-        "id": 554
+        "type": "missed"
     },
     {
         "number": "15553305500",
         "date": 1311364202998,
-        "key": "15553305500\/1311364202998",
         "duration": 0,
-        "type": "missed",
-        "id": 546
+        "type": "missed"
     }]
 }
 ```
