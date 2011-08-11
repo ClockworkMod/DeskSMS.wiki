@@ -94,6 +94,9 @@ https://desksms.appspot.com/api/v1/your_email@gmail.com/sms
 ```
 
 Results in:
+
+
+
 ```javascript
 {
     "data": [{
@@ -112,6 +115,7 @@ Results in:
     }]
 }
 ```
+
 
 The /sms bucket also supports the following combinations of self explanatory query string parameters:
 
@@ -133,6 +137,10 @@ https://desksms.appspot.com/api/v1/your_email@gmail.com/sms
 ```
 
 Results in:
+
+
+
+
 ```javascript
 {
     "data": [{
@@ -147,6 +155,7 @@ Results in:
     }]
 }
 ```
+
 
 You don't really ever need to "read" the outbox. This API exists so that the phone can read it and and send queued text messages.
 The /outbox bucket also supports the following combinations of self explanatory query string parameters:
@@ -166,6 +175,9 @@ https://desksms.appspot.com/api/v1/your_email@gmail.com/call
 ```
 
 Results in:
+
+
+
 ```javascript
 {
     "data": [{
@@ -182,6 +194,7 @@ Results in:
     }]
 }
 ```
+
 
 
 ##Sending a Text Message (Writing Data)
