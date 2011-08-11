@@ -115,9 +115,10 @@ Results in:
 
 The /sms bucket also supports the following combinations of self explanatory query string parameters:
 
-* max_date - List messages before the provided date. Milliseconds since epoch.
-* min_date - List messages after the provided date. Milliseconds since epoch.
-* number - List messages only from a specific number. The number must be an exact match.
+* max_date - List messages before the provided date (inclusive). Milliseconds since epoch.
+* min_date - List messages after the provided date (inclusive). Milliseconds since epoch.
+* before_date - List messages before the provided date. Milliseconds since epoch.
+* after_date - List messages after the provided date. Milliseconds since epoch.
 
 You can also look up an item specifically by key:
 ```
@@ -150,9 +151,11 @@ Results in:
 You don't really ever need to "read" the outbox. This API exists so that the phone can read it and and send queued text messages.
 The /outbox bucket also supports the following combinations of self explanatory query string parameters:
 
-* max_date - List messages before the provided date. Milliseconds since epoch.
-* min_date - List messages after the provided date. Milliseconds since epoch.
-* number - List messages only from a specific number. The number must be an exact match.
+* max_date - List messages before the provided date (inclusive). Milliseconds since epoch.
+* min_date - List messages after the provided date (inclusive). Milliseconds since epoch.
+* before_date - List messages before the provided date. Milliseconds since epoch.
+* after_date - List messages after the provided date. Milliseconds since epoch.
+
 
 Remember to URL encode the key, as it will contain a slash character.
 
