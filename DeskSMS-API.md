@@ -216,6 +216,8 @@ Note that the "date" is not necessary, as it will be populated by the server/pho
 Deleting items is simply a **DELETE** request against any of the aforementioned GET URL queries.
 
 You can also delete an item specifically by key:
+
+
 ```
 https://desksms.appspot.com/api/v1/your_email@gmail.com/sms?key=2323232%2F343434343
 ```
