@@ -26,6 +26,8 @@ curl -d "accountType=HOSTED_OR_GOOGLE&Email=$USERNAME&Passwd=$PASSWORD&service=a
 ```
 
 This will print the following credentials:
+
+
 ```bash
 SID=DQAAALoAAAB...........................................................................
 LSID=DQAAALwAAADfRf9M...........................................................................
@@ -33,6 +35,8 @@ Auth=DQAAAL0AAADfRf9MqXN9aV.....................................................
 ```
 
 You are interesed in the Auth portion. Let's grab that entire line and conveniently set it as an environment variable.
+
+
 ```bash
 Auth=DQAAAL0AAADfRf9MqXN9aV...........................................................................
 ```
@@ -43,16 +47,22 @@ curl -v "https://desksms.appspot.com/_ah/login?auth=$Auth" > /dev/null
 ```
 
 There should be a lot of spew due to the verbose curl output, but in there, you should see:
+
+
 ```bash
 < Set-Cookie: SACSID=AJKiYcEj................................................................; expires=Sun, 24-Jul-2011 23:57:
 ```
 
 The bit that you want to save for your application is simply everything before the semicolon, ";":
+
+
 ```
 SACSID=AJKiYcEj................................................................
 ```
 
 So, if you wanted to retrieve your SMS history using curl:
+
+
 ```bash
 # set the cookie as a convenient environment variable
 SACSID=AJKiYcEj................................................................
@@ -69,6 +79,7 @@ get.setHeader("Cookie", ascidCookie);
 get.setHeader("X-Same-Domain", "1"); // XSRF
 HttpResponse response = client.execute(get);
 ```
+
 #Web Service Endpoints
 Woot! You are successfully authorizing against the web service endpoints! All your SMS/call data can be retrieved, added, and deleted by GET, POST, and DELETE requests against their corresponding web service endpoints. Ie,
 
@@ -78,6 +89,7 @@ Woot! You are successfully authorizing against the web service endpoints! All yo
 The resultant data will then be returned as [JSON](http://www.json.org/) (or [JSONP](http://en.wikipedia.org/wiki/JSONP) if you are using ajax). Note JSONP and ClientLogin is not supported at the moment and currently only works when there is no HTTP referer. Ie, FireFox or Chrome Extensions will work, but a hosted website will not.
 
 All requests come with the following prefix/format:
+
 
 ```
 https://desksms.appspot.com/api/v1/your_email@gmail.com/<bucket>
@@ -89,6 +101,8 @@ The two primary buckets are /sms and /outbox. Generally, you read from the SMS f
 All of the URLs detailed in the following section can be quite easily tested in a browser. First, go to the (DeskSMS Website)[https://desksms.appspot.com] and log in. Then, just paste the URLs into your browser, replacing the sample email with your login email. This is actually how I debug DeskSMS myself.
 
 ###SMS Bucket (messages you have sent and received):
+
+
 ```
 https://desksms.appspot.com/api/v1/your_email@gmail.com/sms
 ```
@@ -134,6 +148,8 @@ https://desksms.appspot.com/api/v1/your_email@gmail.com/sms?key=2323232%2F343434
 Remember to URL encode the key, as it will contain a slash character.
 
 ###Outbox Bucket (messages that are pending to be proxied and sent by the phone):
+
+
 ```
 https://desksms.appspot.com/api/v1/your_email@gmail.com/sms
 ```
@@ -172,6 +188,8 @@ Remember to URL encode the key, as it will contain a slash character.
 
 
 ### Call Bucket (Call History)
+
+
 ```
 https://desksms.appspot.com/api/v1/your_email@gmail.com/call
 ```
@@ -201,6 +219,8 @@ Results in:
 
 ##Sending a Text Message (Writing Data)
 Sending a text message is easy! Just do a **POST** request to the /outbox URL with JSON data in the similar format as you would receive from a GET request:
+
+
 ```javascript
 {
     "data": [{
