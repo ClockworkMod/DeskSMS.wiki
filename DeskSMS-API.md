@@ -151,7 +151,7 @@ Remember to URL encode the key, as it will contain a slash character.
 
 
 ```
-https://desksms.appspot.com/api/v1/your_email@gmail.com/sms
+https://desksms.appspot.com/api/v1/your_email@gmail.com/outbox
 ```
 
 Results in:
