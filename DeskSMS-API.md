@@ -9,7 +9,7 @@ There are two ways you can authorize: **[ClientLogin](http://code.google.com/api
 
 
 ##OAuth
-Here is a [Python script](https://github.com/ClockworkMod/desksms/blob/gh-pages/oauth/example.py) that will retrieve the user's inbox using OAuth as an authorization mechanism.  
+Here is a [Python script](https://raw.github.com/ClockworkMod/desksms-legacy/gh-pages/oauth/example.py) that will retrieve the user's inbox using OAuth as an authorization mechanism.  
 Note that the [OAuth Authorization Header](http://oauth.net/core/1.0/#auth_header) must be used. OAuth in the query string or post parameters is not supported.
 
 
