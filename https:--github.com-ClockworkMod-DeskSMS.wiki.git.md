@@ -1,0 +1,1 @@
+https://github.com/ClockworkMod/DeskSMS.wiki.git
